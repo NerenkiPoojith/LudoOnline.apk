@@ -20,8 +20,10 @@ const server = http.createServer((req, res) => {
 let fails = 0;
 const check = (ok, msg) => { console.log((ok ? 'PASS ' : 'FAIL ') + msg); if (!ok) fails++; };
 
+// node webtest.js [https://site/]  - test the published site instead of a local copy of docs/
+const LIVE = process.argv[2];
 server.listen(0, '127.0.0.1', async () => {
-  const SITE = 'http://127.0.0.1:' + server.address().port + '/';
+  const SITE = LIVE || ('http://127.0.0.1:' + server.address().port + '/');
   const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
   try {
     // --- desktop host ---

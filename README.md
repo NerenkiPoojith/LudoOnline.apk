@@ -27,12 +27,13 @@ If a player goes offline or doesn't move for 30 seconds, the computer plays for 
 
 ## Website
 
+**Live at https://nerenkipoojith.github.io/LudoOnline.apk/**
+
 The website is the same game (same rooms, rules and voice chat), so browser players and app players can join the same room.
 
-- `node tools/build-web.js` builds it into `docs/`: the game, icons, a home-screen manifest, and `download/LudoOnline.apk` for the **Get the Android app** link. Run `build.bat` first so the download is the latest APK.
-- `docs/` is a plain static site. Put it on any static host. GitHub Pages can serve it straight from the `docs` folder of a public repo.
-- **Invite links**: on the website, **Invite friends** shares (or, on a computer, copies) a link like `https://<site>/?room=K7QX2M`. Opening it shows a **Join room K7QX2M** button.
-- Once the site is online, put its address in `webUrl` in `www/config.js` and rebuild both. App invites then include the link too (so friends can join without installing anything), and link previews in WhatsApp get an image.
+- **To update the live site** after changing the game: run `build.bat` (if the app changed), then `publish-web.bat`. It rebuilds `docs/`, pushes to GitHub, and copies `docs/` to the `gh-pages` branch, which GitHub Pages serves. The site updates in about a minute.
+- `node tools/build-web.js` builds the site into `docs/`: the game, icons, a home-screen manifest, and `download/LudoOnline.apk` for the **Get the app** link.
+- **Invite links**: on the website, **Invite friends** shares (or, on a computer, copies) a link like `https://nerenkipoojith.github.io/LudoOnline.apk/?room=K7QX2M`. Opening it shows a **Join room K7QX2M** button. The app's invites include the same link (from `webUrl` in `www/config.js`), so friends can join without installing anything.
 - On a computer, **Esc** works like the phone's back button. The page asks before you close the tab in the middle of an online game.
 - Phones can add the site to the home screen, where it opens full screen like an app.
 
@@ -57,4 +58,4 @@ To try the game in a desktop browser, open `app/src/main/assets/www/index.html`.
 
 ## Tests
 
-`tools/enginetest.js` plays thousands of random games to check the rules. `tools/locktest.js` checks the house rules on the real game screen. `tools/e2e.js` runs two headless Chrome players through a real online room, including voice and host hand-over. `tools/webtest.js` serves `docs/` locally and checks the website: invite link, phone and desktop layouts, APK download. `tools/emu.js` drives the APK on the Android emulator. Run `npm install` in `tools/` first.
+`tools/enginetest.js` plays thousands of random games to check the rules. `tools/locktest.js` checks the house rules on the real game screen. `tools/e2e.js` runs two headless Chrome players through a real online room, including voice and host hand-over. `tools/webtest.js` checks the website (a local copy of `docs/`, or the live site if you pass its address): invite link, phone and desktop layouts, APK download. `tools/emu.js` drives the APK on the Android emulator. Run `npm install` in `tools/` first.
