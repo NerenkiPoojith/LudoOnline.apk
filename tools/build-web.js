@@ -30,6 +30,21 @@ if (site) {
   fs.writeFileSync(idx, html);
 }
 
+// Cache busting: GitHub Pages lets browsers keep files for 10 minutes, so give each script and
+// stylesheet a ?v=<content hash> to make every update reach players straight away.
+{
+  const crypto = require('crypto');
+  const idx = path.join(OUT, 'index.html');
+  let html = fs.readFileSync(idx, 'utf8');
+  html = html.replace(/(src|href)="([\w.-]+\.(?:js|css))"/g, (all, attr, file) => {
+    const f = path.join(OUT, file);
+    if (!fs.existsSync(f)) return all;
+    const v = crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex').slice(0, 8);
+    return attr + '="' + file + '?v=' + v + '"';
+  });
+  fs.writeFileSync(idx, html);
+}
+
 const files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else files.push([path.relative(OUT, p), fs.statSync(p).size]); } })(OUT);
 console.log('Website built in docs/ (' + files.length + ' files, ' + Math.round(files.reduce((a, f) => a + f[1], 0) / 1024) + ' KB)' + (site ? ' for ' + site : ''));

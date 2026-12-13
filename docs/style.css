@@ -205,3 +205,7 @@ body.in-app .web-only { display: none !important; }
   .chip .nm { max-width: 160px; }
   .chip .lock, .chip .sub { max-width: 170px; }
 }
+
+/* manual copy box (when a browser blocks copying) */
+.copybox { width: 100%; resize: none; font-family: var(--display); font-weight: 500; font-size: 18px; color: var(--accent);
+  background: var(--sunk); border: 1px solid var(--line-strong); border-radius: 14px; padding: 12px; outline: none; user-select: text; -webkit-user-select: text; }
