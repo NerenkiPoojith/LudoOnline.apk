@@ -655,19 +655,48 @@
       (link ? '\nPlay in your browser: ' + link : '') +
       '\nOr open the Ludo Online app and tap "Join with code".';
   }
-  function copyText(text, msg) {
+  /** Copy with a hidden text box + execCommand: works in browsers that block the Clipboard API
+   *  (embedded browsers, unfocused pages). Must run inside the tap/click. */
+  function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none';
+    document.body.appendChild(ta);
+    const prev = document.activeElement;
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    ta.remove();
+    if (prev && prev.focus) prev.focus();
+    return ok;
+  }
+  /** Last resort: show the text selected so the person can copy it themselves. */
+  function showCopyBox(text, title) {
+    modal('<h3>' + esc(title) + '</h3><p>This browser blocked copying. Press and hold (or Ctrl+C) to copy it:</p>' +
+      '<textarea class="copybox" readonly rows="' + Math.min(5, text.split('\n').length + 1) + '">' + esc(text) + '</textarea>',
+      [{ label: 'Done', cls: 'primary' }], 'copy');
+    const box = document.querySelector('#modalBody .copybox');
+    if (box) { box.focus(); box.select(); }
+  }
+  function copyText(text, msg, title) {
     const done = () => toast(msg);
     try { if (Bridge) { Bridge.copy(text); done(); return; } } catch (e) { /* ignore */ }
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => toast(text, 6000));
-    else toast(text, 6000);
+    if (legacyCopy(text)) { done(); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, () => showCopyBox(text, title || 'Copy'));
+    } else showCopyBox(text, title || 'Copy');
   }
-  $('#btnCopy').onclick = () => copyText(R.code, 'Code copied');
+  $('#btnCopy').onclick = () => copyText(R.code, 'Code copied: ' + R.code, 'Room code');
   $('#btnShare').onclick = () => {
     try { if (Bridge) { Bridge.share(inviteText()); return; } } catch (e) { /* ignore */ }
+    const copyInvite = () => copyText(inviteText(), inviteLink() ? 'Invite link copied — paste it to your friends' : 'Invite copied', 'Invite');
     // phones/tablets: the system share sheet; desktops: copy the invite (with link) to paste anywhere
     const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    if (navigator.share && touch) navigator.share({ text: inviteText() }).catch(() => {});
-    else copyText(inviteText(), inviteLink() ? 'Invite link copied — paste it to your friends' : 'Invite copied');
+    if (navigator.share && touch) navigator.share({ text: inviteText() }).catch((e) => { if (!e || e.name !== 'AbortError') copyInvite(); });
+    else copyInvite();
   };
   $('#btnLobbyBack').onclick = () => confirmLeave();
 
