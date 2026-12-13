@@ -7,10 +7,10 @@ const OUT = path.resolve(__dirname, '../app/src/main/assets/www/icons');
 
 // pad = share of the canvas kept clear around the logo (maskable icons need ~20% safe margin)
 const html = (size, pad, rounded) => `<!doctype html><html><body style="margin:0;background:transparent">
-<div style="width:${size}px;height:${size}px;background:#121a33;border-radius:${rounded ? size * 0.22 : 0}px;display:grid;place-items:center;overflow:hidden">
+<div style="width:${size}px;height:${size}px;background:#14123A;border-radius:${rounded ? size * 0.22 : 0}px;display:grid;place-items:center;overflow:hidden">
   <div style="width:${size * (1 - 2 * pad)}px;height:${size * (1 - 2 * pad)}px;display:grid;place-items:center">
     <div style="width:70.7%;height:70.7%;transform:rotate(45deg);border-radius:${size * 0.06}px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;position:relative">
-      <i style="background:#e53935"></i><i style="background:#2e9d48"></i><i style="background:#1e7fe0"></i><i style="background:#f6b800"></i>
+      <i style="background:#EF4B4B"></i><i style="background:#22B573"></i><i style="background:#3F8CFF"></i><i style="background:#FFC542"></i>
       <b style="position:absolute;inset:34%;background:#fff;border-radius:50%"></b>
     </div>
   </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#121a33">
+<meta name="theme-color" content="#14123a">
 <title>Ludo Online — play with friends</title>
 <meta name="description" content="Free online Ludo for 2–4 players. Create a room, share the code or link, and play with friends in your browser or the Android app. Voice chat included.">
 <meta property="og:title" content="Ludo Online — play with friends">
@@ -23,18 +23,33 @@
 
   <section id="home" class="screen">
     <div class="home-inner">
-      <div class="logo" aria-hidden="true"><i class="q r"></i><i class="q g"></i><i class="q b"></i><i class="q y"></i><b></b></div>
-      <h1>LUDO <span>Online</span></h1>
-      <label class="field">Your name
-        <input id="nameInput" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Enter your name">
+      <div class="hero">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><g transform="rotate(45 32 32)">
+          <rect x="11" y="11" width="21" height="21" rx="5" fill="#ef4b4b"/><rect x="32" y="11" width="21" height="21" rx="5" fill="#22b573"/>
+          <rect x="11" y="32" width="21" height="21" rx="5" fill="#3f8cff"/><rect x="32" y="32" width="21" height="21" rx="5" fill="#ffc542"/>
+          <circle cx="32" cy="32" r="7.5" fill="#fff"/></g></svg>
+        <h1>Ludo</h1>
+        <p class="tagline">Play with friends, anywhere</p>
+      </div>
+      <label class="namecard">
+        <span class="av" id="nameAvatar" style="--pc:#ef4b4b">?</span>
+        <span class="namefield"><span class="lbl">Your name</span>
+          <input id="nameInput" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Enter your name"></span>
       </label>
       <p id="inviteHint" class="hint invite hidden"></p>
       <button id="btnInvite" class="btn primary hidden"></button>
-      <button id="btnCreate" class="btn primary">Create room</button>
-      <button id="btnJoin" class="btn">Join with code</button>
+      <button id="btnCreate" class="btn primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Create room</button>
+      <button id="btnJoin" class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/></svg>Join with code</button>
       <button id="btnRejoin" class="btn outline hidden"></button>
-      <button id="btnOffline" class="btn ghost">Play offline</button>
-      <a id="getApp" class="btn ghost small web-only" href="download/LudoOnline.apk" download>📱 Get the Android app</a>
+      <div class="btnrow">
+        <button id="btnOffline" class="btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"/></svg>Play offline</button>
+        <a id="getApp" class="btn web-only" href="download/LudoOnline.apk" download><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>Get the app</a>
+      </div>
+      <div class="features" aria-hidden="true">
+        <span><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20a6 6 0 0 1 12 0M16 4.5a3.5 3.5 0 0 1 0 7M21 20a6 6 0 0 0-4-5.6"/></svg>2–4 players</span>
+        <span><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Voice chat</span>
+        <span><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>App + web</span>
+      </div>
     </div>
   </section>
 
@@ -72,8 +87,8 @@
         <div class="lbl">Room code</div>
         <div id="lobbyCode" class="code"></div>
         <div class="row">
-          <button id="btnCopy" class="btn small">Copy code</button>
-          <button id="btnShare" class="btn small primary">Invite friends</button>
+          <button id="btnCopy" class="btn small"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>Copy code</button>
+          <button id="btnShare" class="btn small primary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></svg>Invite friends</button>
         </div>
       </div>
       <div id="memberList"></div>

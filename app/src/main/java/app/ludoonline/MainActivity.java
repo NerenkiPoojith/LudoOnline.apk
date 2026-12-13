@@ -39,7 +39,7 @@ import java.io.InputStream;
 public class MainActivity extends Activity {
     private static final String HOST = "appassets.androidplatform.net";
     private static final int REQ_MIC = 7;
-    private static final int BG = 0xFF121A33;
+    private static final int BG = 0xFF14123A;
 
     private WebView web;
     private PermissionRequest pendingMic;
