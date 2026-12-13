@@ -19,4 +19,4 @@ window.LUDO_CONFIG = {
 
 // Public address of the website version, e.g. 'https://yourname.github.io/ludo-online/'.
 // The app puts it in invite messages so friends without the app can join from a browser.
-window.LUDO_CONFIG.webUrl = 'https://nerenkipoojith.github.io/ludo-online/';
+window.LUDO_CONFIG.webUrl = 'https://nerenkipoojith.github.io/LudoOnline.apk/';
