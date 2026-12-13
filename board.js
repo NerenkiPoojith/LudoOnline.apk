@@ -4,10 +4,10 @@
   var L = root.Ludo;
 
   var COLORS = [
-    { main: '#e53935', dark: '#a31515', light: '#ffcdd2', name: 'Red' },
-    { main: '#2e9d48', dark: '#17652b', light: '#c8e6c9', name: 'Green' },
-    { main: '#f6b800', dark: '#b07f00', light: '#fff3c4', name: 'Yellow' },
-    { main: '#1e7fe0', dark: '#0b4f9c', light: '#bbdefb', name: 'Blue' }
+    { main: '#ef4b4b', dark: '#a51f1f', light: '#ffd2d2', name: 'Red' },
+    { main: '#22b573', dark: '#11774a', light: '#c6f0da', name: 'Green' },
+    { main: '#ffc542', dark: '#b8860b', light: '#fff0c9', name: 'Yellow' },
+    { main: '#3f8cff', dark: '#1d58b8', light: '#cfe1ff', name: 'Blue' }
   ];
   var STEP_MS = 130;
 
@@ -78,7 +78,7 @@
 
   Board.prototype._drawStatic = function (c, now) {
     var g = this.game;
-    c.fillStyle = '#fbfaf6';
+    c.fillStyle = '#fdfbf6';
     c.fillRect(0, 0, 15, 15);
 
     // yards
@@ -87,7 +87,7 @@
       c.fillStyle = col.main;
       c.fillRect(o[0], o[1], 6, 6);
       c.fillStyle = '#fff';
-      roundRect(c, o[0] + 0.8, o[1] + 0.8, 4.4, 4.4, 0.5);
+      roundRect(c, o[0] + 0.8, o[1] + 0.8, 4.4, 4.4, 0.75);
       c.fill();
       for (var t = 0; t < 4; t++) {
         var p = L.cellOf(k, -1, t);
@@ -108,7 +108,7 @@
 
     // main track
     c.lineWidth = 0.035;
-    c.strokeStyle = '#9a978d';
+    c.strokeStyle = '#cbc6de';
     L.TRACK.forEach(function (cell, i) {
       var startColor = L.START.indexOf(i);
       c.fillStyle = startColor >= 0 ? COLORS[startColor].main : '#fff';
@@ -116,9 +116,9 @@
       c.strokeRect(cell[0], cell[1], 1, 1);
       if (L.SAFE.indexOf(i) >= 0 && startColor < 0) {
         star(c, cell[0] + 0.5, cell[1] + 0.5, 0.36);
-        c.fillStyle = '#e8e4d8'; c.fill();
-        c.strokeStyle = '#8b877a'; c.lineWidth = 0.04; c.stroke();
-        c.lineWidth = 0.035; c.strokeStyle = '#9a978d';
+        c.fillStyle = '#ece8f7'; c.fill();
+        c.strokeStyle = '#8a83b5'; c.lineWidth = 0.045; c.stroke();
+        c.lineWidth = 0.035; c.strokeStyle = '#cbc6de';
       } else if (startColor >= 0) {
         star(c, cell[0] + 0.5, cell[1] + 0.5, 0.3);
         c.fillStyle = 'rgba(255,255,255,0.55)'; c.fill();
@@ -137,7 +137,7 @@
       if (locked[h]) {
         var lc = L.HOME[h][2];
         self._padlock(c, lc[0] + 0.5, lc[1] + 0.5);
-        c.lineWidth = 0.035; c.strokeStyle = '#9a978d';
+        c.lineWidth = 0.035; c.strokeStyle = '#cbc6de';
       }
     }
     // centre
@@ -150,7 +150,7 @@
       c.fillStyle = COLORS[i].main; c.fill();
       c.strokeStyle = 'rgba(0,0,0,0.25)'; c.lineWidth = 0.03; c.stroke();
     });
-    c.strokeStyle = '#5c594f';
+    c.strokeStyle = '#2e2a6e';
     c.lineWidth = 0.08;
     c.strokeRect(0.04, 0.04, 14.92, 14.92);
   };

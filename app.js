@@ -119,7 +119,9 @@
   // ---------- home ----------
   const nameInput = $('#nameInput');
   nameInput.value = me.name;
-  nameInput.addEventListener('input', () => { me.name = cleanName(nameInput.value); sset('name', me.name); if (invite) refreshHome(); });
+  function updateNameAvatar() { $('#nameAvatar').innerHTML = me.name ? initial(me.name) : '?'; }
+  updateNameAvatar();
+  nameInput.addEventListener('input', () => { me.name = cleanName(nameInput.value); sset('name', me.name); updateNameAvatar(); if (invite) refreshHome(); });
   nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && invite) $('#btnInvite').onclick(); });
   function requireName() {
     me.name = cleanName(nameInput.value);
@@ -595,20 +597,22 @@
   function renderLobby() {
     const s = R.state;
     if (!s) return;
-    $('#lobbyCode').textContent = R.code || '';
+    const codeHtml = (R.code || '').split('').map((ch) => '<b>' + esc(ch) + '</b>').join('');
+    if ($('#lobbyCode').innerHTML !== codeHtml) $('#lobbyCode').innerHTML = codeHtml;
     const host = hostId(), iAmHost = host === me.id;
     const set = COLORSETS[Math.max(2, s.members.length)];
     let html = '';
     s.members.forEach((m, i) => {
       const col = COLORS[set[i]], online = m.bot || isOnline(m.id);
-      const sub = m.bot ? 'Computer' : !online ? 'offline' : voiceLabel(m.id);
-      html += '<div class="member"><div class="av" data-vid="' + esc(m.id) + '" style="--pc:' + col.main + '">' + initial(m.name) + '</div>' +
-        '<div class="nm"><b>' + esc(m.name) + (m.id === me.id ? ' (you)' : '') + '</b><small>' + esc(sub) + '</small></div>' +
-        (m.id === host ? '<span class="tag host">Host</span>' : '') +
+      const sub = m.bot ? 'Computer' : !online ? 'Offline' : (voiceLabel(m.id) || 'Ready');
+      html += '<div class="member" style="--pc:' + col.main + '">' +
+        '<div class="av" data-vid="' + esc(m.id) + '">' + (m.bot ? '🤖' : initial(m.name)) + '</div>' +
+        '<div class="nm"><b>' + esc(m.name) + (m.id === me.id ? ' (you)' : '') + '</b><small>' + esc(sub.charAt(0).toUpperCase() + sub.slice(1)) + '</small></div>' +
+        '<div class="tags">' + (m.id === host ? '<span class="tag host">Host</span>' : '') +
         (!online ? '<span class="tag off">Offline</span>' : '') +
-        (iAmHost && m.id !== me.id ? '<button class="x" data-kick="' + esc(m.id) + '" aria-label="Remove">×</button>' : '') + '</div>';
+        (iAmHost && m.id !== me.id ? '<button class="x" data-kick="' + esc(m.id) + '" aria-label="Remove">×</button>' : '') + '</div></div>';
     });
-    for (let k = s.members.length; k < 4; k++) html += '<div class="member empty"><div class="av" style="--pc:#2a3358">+</div><div class="nm"><b>Waiting for a friend…</b></div></div>';
+    for (let k = s.members.length; k < 4; k++) html += '<div class="member empty"><div class="av">+</div><div class="nm"><b>Open seat</b></div></div>';
     $('#memberList').innerHTML = html;
 
     const acts = $('#lobbyActions'), hint = $('#lobbyHint');
@@ -706,8 +710,9 @@
     const stage = $('#stage');
     let used = 0;
     Array.prototype.forEach.call(stage.children, (el) => { if (el.id !== 'boardWrap') used += el.offsetHeight; });
-    const availH = stage.clientHeight - used - 6 * 3 - 4;
-    const px = Math.max(200, Math.floor(Math.min(stage.clientWidth - 12, availH)));
+    // leave room for the gaps and the board's 9px frame (drawn with box-shadow) on every side
+    const availH = stage.clientHeight - used - 10 * 3 - 20 - 18;
+    const px = Math.max(200, Math.floor(Math.min(stage.clientWidth - 20 - 18, availH)));
     if (px !== board.px) board.resize(px);
   }
   window.addEventListener('resize', () => { if (screen === 'game') layoutBoard(); });
