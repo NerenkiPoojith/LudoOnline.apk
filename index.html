@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#121a33">
+<title>Ludo Online — play with friends</title>
+<meta name="description" content="Free online Ludo for 2–4 players. Create a room, share the code or link, and play with friends in your browser or the Android app. Voice chat included.">
+<meta property="og:title" content="Ludo Online — play with friends">
+<meta property="og:description" content="Create a room, share the link, and play Ludo together. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nerenkipoojith.github.io/ludo-online/">
+<meta property="og:image" content="https://nerenkipoojith.github.io/ludo-online/icons/icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <section id="home" class="screen">
+    <div class="home-inner">
+      <div class="logo" aria-hidden="true"><i class="q r"></i><i class="q g"></i><i class="q b"></i><i class="q y"></i><b></b></div>
+      <h1>LUDO <span>Online</span></h1>
+      <label class="field">Your name
+        <input id="nameInput" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Enter your name">
+      </label>
+      <p id="inviteHint" class="hint invite hidden"></p>
+      <button id="btnInvite" class="btn primary hidden"></button>
+      <button id="btnCreate" class="btn primary">Create room</button>
+      <button id="btnJoin" class="btn">Join with code</button>
+      <button id="btnRejoin" class="btn outline hidden"></button>
+      <button id="btnOffline" class="btn ghost">Play offline</button>
+      <a id="getApp" class="btn ghost small web-only" href="download/LudoOnline.apk" download>📱 Get the Android app</a>
+    </div>
+  </section>
+
+  <section id="join" class="screen">
+    <div class="home-inner">
+      <h2>Join a room</h2>
+      <p class="hint">Ask your friend for the 6-letter room code.</p>
+      <input id="codeInput" class="code-input" maxlength="6" placeholder="CODE" autocapitalize="characters" autocomplete="off" spellcheck="false">
+      <button id="btnJoinGo" class="btn primary">Join</button>
+      <button class="btn ghost" data-back>Back</button>
+    </div>
+  </section>
+
+  <section id="offline" class="screen">
+    <div class="home-inner">
+      <h2>Play offline</h2>
+      <p class="hint">Pass the phone around, or play against the computer.</p>
+      <div class="seg" id="npSeg"><button data-n="2">2 players</button><button data-n="3">3 players</button><button data-n="4">4 players</button></div>
+      <div id="seatList"></div>
+      <button id="btnOfflineStart" class="btn primary">Start game</button>
+      <button class="btn ghost" data-back>Back</button>
+    </div>
+  </section>
+
+  <section id="lobby" class="screen">
+    <div class="topbar">
+      <button class="icon" id="btnLobbyBack" aria-label="Leave room"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+      <div class="title">Room lobby</div>
+      <span class="conn" title="Connection"></span>
+      <button class="icon vmic" aria-label="Microphone"></button>
+      <button class="icon vspk" aria-label="Speaker"></button>
+    </div>
+    <div class="lobby-inner">
+      <div class="codebox">
+        <div class="lbl">Room code</div>
+        <div id="lobbyCode" class="code"></div>
+        <div class="row">
+          <button id="btnCopy" class="btn small">Copy code</button>
+          <button id="btnShare" class="btn small primary">Invite friends</button>
+        </div>
+      </div>
+      <div id="memberList"></div>
+      <div id="lobbyActions"></div>
+      <p id="lobbyHint" class="hint"></p>
+    </div>
+  </section>
+
+  <section id="game" class="screen">
+    <div class="topbar">
+      <button class="icon" id="btnMenu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" /></svg></button>
+      <div class="title" id="gameTitle"></div>
+      <span class="conn" title="Connection"></span>
+      <button class="icon vmic" aria-label="Microphone"></button>
+      <button class="icon vspk" aria-label="Speaker"></button>
+      <button class="icon" id="btnSound" aria-label="Sound effects"></button>
+    </div>
+    <div id="stage">
+      <div class="prow"><div class="slot" id="slot0"></div><div class="slot right" id="slot1"></div></div>
+      <div id="boardWrap"><canvas id="board"></canvas></div>
+      <div class="prow"><div class="slot" id="slot3"></div><div class="slot right" id="slot2"></div></div>
+      <div id="status"></div>
+    </div>
+  </section>
+
+</div>
+
+<div id="modal" class="modal hidden"><div class="card"><div id="modalBody"></div><div id="modalBtns"></div></div></div>
+<div id="busy" class="modal hidden"><div class="card center"><div class="spinner"></div><div id="busyText"></div><button class="btn ghost small" id="busyCancel">Cancel</button></div></div>
+<div id="toast"></div>
+
+<script src="config.js"></script>
+<script src="mqtt.min.js"></script>
+<script src="engine.js"></script>
+<script src="board.js"></script>
+<script src="voice.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
